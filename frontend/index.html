@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>남자 연예인 닮은꼴 테스트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-container">
+        <section id="uploadSection" class="screen">
+            <div class="hero">
+                <span>AI FACE MATCH</span>
+                <h1>나와 닮은<br><strong>남자 연예인은?</strong></h1>
+                <p>사진 한 장으로 가장 닮은 남자 연예인을 찾아보세요.</p>
+            </div>
+
+            <div class="upload-card">
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <button type="button" id="uploadBox" class="upload-box">
+                    <div id="uploadPlaceholder">
+                        <div class="upload-icon">📷</div>
+                        <strong>사진을 선택해주세요</strong>
+                        <span>클릭하거나 사진을 끌어놓으세요</span>
+                    </div>
+                    <img id="previewImage" class="preview-image hidden" alt="미리보기">
+                </button>
+
+                <div id="fileInfo" class="file-info hidden">
+                    <span id="fileName"></span>
+                    <button type="button" id="removeImageButton">다시 선택</button>
+                </div>
+
+                <button type="button" id="analyzeButton" class="analyze-button" disabled>
+                    ✨ 닮은꼴 분석하기
+                </button>
+            </div>
+        </section>
+
+        <section id="loadingSection" class="screen hidden loading-screen">
+            <img id="loadingPreview" class="loading-image" alt="분석 중">
+            <div class="spinner"></div>
+            <h2>얼굴을 분석하고 있어요</h2>
+            <p id="loadingMessage">얼굴 특징을 확인하는 중...</p>
+            <div class="progress">
+                <div id="loadingProgressBar"></div>
+            </div>
+        </section>
+
+        <section id="resultSection" class="screen hidden">
+            <div class="hero">
+                <span>AI 분석 결과</span>
+                <h1>당신과 닮은<br><strong>남자 연예인 TOP 3</strong></h1>
+            </div>
+
+            <div class="user-photo">
+                <img id="resultUserImage" alt="내 사진">
+            </div>
+
+            <div id="resultCards" class="result-cards"></div>
+
+            <div class="stats">
+                <div>
+                    <span>감지된 얼굴</span>
+                    <strong id="faceCountText">1개</strong>
+                </div>
+                <div>
+                    <span>검출 신뢰도</span>
+                    <strong id="detectionScoreText">0%</strong>
+                </div>
+            </div>
+
+            <button type="button" id="retryButton" class="retry-button">
+                다른 사진으로 다시 하기
+            </button>
+        </section>
+
+        <div id="errorModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>분석하지 못했어요</h2>
+                <p id="errorMessage"></p>
+                <button id="closeErrorButton">확인</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

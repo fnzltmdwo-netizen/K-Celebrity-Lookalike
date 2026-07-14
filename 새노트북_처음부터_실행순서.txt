@@ -1,0 +1,105 @@
+새 노트북에서 처음부터 실행하기
+
+1. Python 3.11 설치
+   python.org에서 Python 3.11 64-bit 설치
+   설치 화면에서 Add Python to PATH 체크
+
+2. VS Code 설치
+
+3. 이 ZIP 압축을 바탕화면에 해제
+
+4. VS Code에서 압축 해제한 프로젝트 폴더 열기
+
+5. VS Code 터미널 열기
+   상단 메뉴 → 터미널 → 새 터미널
+
+6. backend 폴더 이동
+
+   cd backend
+
+7. Python 3.11 가상환경 생성
+
+   py -3.11 -m venv venv311
+
+8. PowerShell 실행 정책 임시 허용
+
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+9. 가상환경 활성화
+
+   .\venv311\Scripts\Activate.ps1
+
+   성공하면 터미널 앞에 (venv311)이 표시됩니다.
+   (venv311)은 직접 입력하는 명령어가 아닙니다.
+
+10. 설치 도구 업데이트
+
+   python -m pip install --upgrade pip setuptools wheel
+
+11. 필요한 라이브러리 전체 설치
+
+   python -m pip install -r requirements.txt
+
+12. OpenAI API 키 설정
+
+   backend 폴더의 .env.example 파일을 복사
+   복사본 이름을 .env로 변경
+
+   .env 내용:
+
+   OPENAI_API_KEY=본인의_API_KEY
+   OPENAI_MODEL=gpt-4.1-mini
+
+   키가 없어도 InsightFace 기본 결과로 실행됩니다.
+
+13. 연예인 300명 사진 수집
+
+   python download_images_ddgs.py
+
+14. 얼굴 자동 크롭
+
+   python crop_faces_insightface.py
+
+15. 얼굴 벡터 DB 생성
+
+   python build_celebrity_embeddings.py
+
+   얼굴을 찾지 못한 사람은 failed_embeddings.csv에 기록되고
+   프로그램은 다음 사람으로 계속 진행됩니다.
+
+16. 서버 실행
+
+   python -m uvicorn main:app --reload
+
+17. 사이트 접속
+
+   http://127.0.0.1:8000
+
+18. 서버 상태 확인
+
+   http://127.0.0.1:8000/api/status
+
+
+다음날 서버 다시 켜기
+
+cd 프로젝트경로\backend
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+.\venv311\Scripts\Activate.ps1
+
+python -m uvicorn main:app --reload
+
+
+중요 파일
+
+backend\celebrity.csv
+backend\images
+backend\cropped_images
+backend\celebrity_embeddings.npz
+backend\.env
+
+GitHub에 올리면 안 되는 파일
+
+backend\.env
+backend\venv311

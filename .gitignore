@@ -1,0 +1,24 @@
+# 비밀키
+.env
+backend/.env
+
+# 가상환경
+.venv/
+venv/
+venv311/
+backend/.venv/
+backend/venv/
+backend/venv311/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# 자동 생성 실패 목록
+backend/failed_images.csv
+backend/failed_face_crop.csv
+backend/failed_embeddings.csv
